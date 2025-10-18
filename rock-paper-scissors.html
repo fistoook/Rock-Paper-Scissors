@@ -26,11 +26,7 @@
     ">Reset Score</button>
 
     <script>
-      const score = {
-        wins: 0,
-        losses: 0,
-        ties: 0
-      };
+      const score = JSON.parse(localStorage.getItem('score')) || {wins: 0, losses: 0, ties: 0};
 
       function playGame(playerMove) {
         const computerMove = pickComputerMove();
@@ -81,6 +77,7 @@
       }
 
       function updateScore(result) {
+        // update score
         if (result === 'You win.') {
           score.wins++;
         } else if (result === 'You lose.') {
@@ -88,6 +85,9 @@
         } else if (result === 'Tie.') {
           score.ties++;
         }
+        // save updated score to local storage
+        // convert score to str as local storage supports only strings
+        localStorage.setItem('score', JSON.stringify(score));
       }
 
       function showResult(playerMove, computerMove, result, score) {
@@ -98,6 +98,7 @@
         score.wins = 0;
         score.losses = 0;
         score.ties = 0;
+        localStorage.removeItem('score');
         alert('Score was reset.');
       }
     </script>
