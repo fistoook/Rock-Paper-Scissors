@@ -21,6 +21,10 @@
       playGame('scissors');
     ">Scissors</button>
 
+    <button onclick = "
+      resetScore();
+    ">Reset Score</button>
+
     <script>
       const score = {
         wins: 0,
@@ -88,6 +92,13 @@
 
       function showResult(playerMove, computerMove, result, score) {
         alert(`You picked ${playerMove}. Computer picked ${computerMove}. ${result}\nWins: ${score.wins}, Losses: ${score.losses}, Ties: ${score.ties}`);
+      }
+
+      function resetScore() {
+        score.wins = 0;
+        score.losses = 0;
+        score.ties = 0;
+        alert('Score was reset.');
       }
     </script>
   </body>
