@@ -29,11 +29,14 @@
       resetScore();
     ">Reset Score</button>
 
+    <p class = "js-reset-score-message"></p>
+
     <script>
       const score = JSON.parse(localStorage.getItem('score')) || {wins: 0, losses: 0, ties: 0};
       updateScoreElement();
 
       function playGame(playerMove) {
+        removeResetScoreMsg();
         const computerMove = pickComputerMove();
         const result = decideResult(playerMove, computerMove);
         updateScore(result);
@@ -117,6 +120,15 @@
         score.ties = 0;
         localStorage.removeItem('score');
         updateScoreElement();
+        document.querySelector('.js-reset-score-message')
+          .innerHTML = 'Score was reset.';
+      }
+
+      function removeResetScoreMsg() {
+        const msg = document.querySelector('.js-reset-score-message')
+        if (msg.innerHTML)
+          msg.innerHTML = '';
+
       }
     </script>
   </body>
