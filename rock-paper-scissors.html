@@ -21,6 +21,8 @@
       playGame('scissors');
     ">Scissors</button>
 
+    <p class = "js-result"></p>
+    <p class = "js-moves"></p>
     <p class = "js-score"></p>
 
     <button onclick = "
@@ -100,7 +102,13 @@
       }
 
       function showResult(playerMove, computerMove, result, score) {
-        alert(`You picked ${playerMove}. Computer picked ${computerMove}. ${result}\nWins: ${score.wins}, Losses: ${score.losses}, Ties: ${score.ties}`);
+        // change the result element to display result
+        document.querySelector('.js-result')
+          .innerHTML = result;
+
+        // change the moves element to display moves
+        document.querySelector('.js-moves')
+          .innerHTML = `You ${playerMove} - ${computerMove} Computer`;
       }
 
       function resetScore() {
@@ -109,7 +117,6 @@
         score.ties = 0;
         localStorage.removeItem('score');
         updateScoreElement();
-        alert('Score was reset.');
       }
     </script>
   </body>
